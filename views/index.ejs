@@ -1,0 +1,109 @@
+<%- include('partials/header') %>
+
+<!-- search -->
+<section class="container my-5">
+  <div>
+    <p class="lead text-center">All Blog</p>
+    <h4 class="display-6 text-center">Resources and insights</h4>
+    <p class="lead text-center">
+      Welcome to the blog section. Here you can find all the latest articles and
+      updates.
+    </p>
+  </div>
+
+  <!-- search -->
+  <div class="container my-5 search-bar">
+    <form
+      class="d-flex justify-content-center"
+      role="search"
+      method="GET"
+      action="/search"
+    >
+      <div class="input-group" style="max-width: 400px">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="material-icons">search</i>
+        </span>
+        <input
+          type="text"
+          class="form-control border-start-0 me-2"
+          placeholder="Search articles..."
+          aria-label="Search"
+          name="q"
+        />
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </div>
+    </form>
+  </div>
+</section>
+<!-- Main Content -->
+<main class="bg-teal-100 min-vh-100 py-5 bg-light border-top shadow-sm">
+  <section class="container d-flex justify-content-center mb-5">
+    <div class="row">
+      <% blogs.forEach(blog => { %>
+      <div class="col-md-4 col-sm-6 mb-4">
+        <div class="card h-100 shadow-sm bg-white border-0">
+          <a
+            href="/blog/<%= blog.fileName %>"
+            class="text-decoration-none text-dark"
+          >
+            <div class="card-body">
+              <img
+                src="http://localhost:3000/uploads/<%= blog.image %>"
+                style="height: 300px; object-fit: cover"
+                class="card-img-top img-fluid"
+                alt="<%= blog.image %>"
+              />
+              <span class="badge text-success py-2"><%= blog.type %></span>
+              <h6
+                class="card-title d-flex justify-content-between align-items-center fw-medium"
+              >
+                <span><%= blog.title %></span>
+                <i class="material-icons ms-2">arrow_outward</i>
+              </h6>
+              <p class="card-text text-muted fw-normal">
+                <%= blog.content.substring(0, 40) %>...
+              </p>
+              <div
+                class="mt-2"
+                style="display: flex; align-items: center; gap: 10px"
+              >
+                <img
+                  class="rounded-circle"
+                  style="width: 15%"
+                  src="http://localhost:3000/uploads/<%= blog.createdBy.imageProfile %>"
+                  alt="<%= blog.createdBy.username  %>"
+                  srcset=""
+                />
+                <div>
+                  <small class="text-muted text-nowrap fw-medium"
+                    ><%= blog.createdBy.username %></small
+                  ><br />
+                  <small class="text-muted">
+                    Published on:
+                    <time datetime="2023-03-15"
+                      ><%= blog.createdAt.toLocaleDateString() %></time
+                    >
+                  </small>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <!-- <-- Add this closing div for .row -->
+  </section>
+
+  <div class="d-flex justify-content-center">
+    <a
+      href="/home?page=2&limit=5"
+      class="btn btn-outline-success rounded-pill px-4 py-2"
+    >
+      Load More
+    </a>
+  </div>
+</main>
+
+<!-- Footer -->
+<%- include('partials/footer') %>

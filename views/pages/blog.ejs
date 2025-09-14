@@ -1,0 +1,33 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col border-end d-flex justify-content-center">
+      <img
+        class="img-fluid img-thumbnail rounded shadow h-70 w-70"
+        src="http://localhost:3000/uploads/<%= blog.image %>"
+        style="height: 500px; width: 80%; object-fit: cover"
+        alt="<%= blog.title %>"
+        srcset=""
+      />
+    </div>
+    <div class="col px-4">
+      <h2 class="display-4 text-decoration-underline mb-4">
+        <%= blog.title %>
+      </h2>
+
+      <p class="lead text-success py-4">JavaScript <%= blog.category %></p>
+      <p class="lead mb-4"><%= blog.content.substring(0, 100) %>...</p>
+
+      <!-- <a class="btn btn-primary" href="#">Download This Book</a> -->
+      <div class="mt-4">
+        <a class="btn btn-outline-primary" href="/download/<%= blog.fileName %>"
+          >Download This File</a
+        >
+        <a
+          class="btn btn-outline-success ms-2"
+          href="/read-pdf/<%= blog.fileName %>"
+          >Read This File</a
+        >
+      </div>
+    </div>
+  </div>
+</div>

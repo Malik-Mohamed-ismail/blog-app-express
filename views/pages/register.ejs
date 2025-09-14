@@ -1,0 +1,71 @@
+<div class="container">
+  <form
+    class="login-form w-50 mx-auto mt-4 bg-light p-4 rounded"
+    action="http://localhost:3000/auth/register"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <p class="display-6 text-center py-2">Register</p>
+    <div class="form-group mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" id="username" name="username" class="form-control" />
+    </div>
+    <div class="form-group mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" id="email" name="email" class="form-control" />
+    </div>
+    <div class="form-group mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-control"
+      />
+    </div>
+    <div class="form-group mb-3">
+      <label for="role" class="form-label">Role</label>
+      <select
+        class="form-select"
+        aria-label="Default select example"
+        id="role"
+        name="role"
+      >
+        <option value="user">User</option>
+        <option value="admin">Admin</option>
+      </select>
+    </div>
+    <div class="form-group mb-3">
+      <label for="imageProfile" class="form-label">Profile image</label>
+      <input
+        class="form-control"
+        type="file"
+        id="imageProfile"
+        name="imageProfile"
+      />
+    </div>
+    <button type="submit" class="btn btn-primary w-50 mx-auto d-block">
+      Register
+    </button>
+  </form>
+</div>
+
+<div
+  class="container d-flex justify-content-center w-[300px]"
+  style="
+    width: 350px;
+    position: fixed;
+    bottom: 5px;
+    left: 85%;
+    transform: translateX(-50%);
+    z-index: 1000;
+  "
+>
+  <% if(success.length > 0) { %>
+  <div class="alert alert-success w-100 mx-auto" role="alert">
+    <%= success %>
+  </div>
+  <% } %> <% if(error.length > 0) { %>
+  <div class="alert alert-danger w-100 mx-auto" role="alert"><%= error %></div>
+  <% } %>
+</div>

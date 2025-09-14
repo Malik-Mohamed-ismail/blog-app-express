@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+<div class="container">
+  <h1 class="my-4">Admin Dashboard</h1>
+  <div class="row">
+    <div class="col-md-4 sidebar">
+      <div class="list-group shadow-sm mb-4">
+        <a href="/create" class="list-group-item list-group-item-action"
+          >Create New Blog Post</a
+        >
+        <a href="/admin/manage" class="list-group-item list-group-item-action"
+          >Manage Existing Posts</a
+        >
+        <a href="/auth/register" class="list-group-item list-group-item-action"
+          >User Management</a
+        >
+        <a href="/settings" class="list-group-item list-group-item-action"
+          >Site Settings</a
+        >
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <% blogs.forEach(blog => { %>
+      <div class="col-md-12">
+        <div class="card mb-4 shadow-sm">
+          <div
+            class="card-body d-flex align-items-center justify-content-between"
+          >
+            <div class="image-container" style="width: 150px; height: 150px">
+              <img
+                src="http://localhost:3000/uploads/<%= blog.image %>"
+                alt="Admin Dashboard"
+                class="img-thumbnail"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+            </div>
+            <div class="ms-4 flex-grow-1">
+              <h5 class="card-title"><%= blog.title %></h5>
+              <p class="card-text mb-1 text-muted">
+                <span class="fw-bold">Type:</span>
+                <%= blog.type %>
+              </p>
+              <p class="card-text mb-1 text-muted">
+                <span class="fw-bold">Created By:</span>
+                <%= blog.createdBy.username %>
+              </p>
+            </div>
+            <div
+              class="ms-4 flex-grow-1 d-flex flex-column align-items-end gap-2"
+            >
+              <a
+                href="/blog/update/<%= blog._id %>"
+                class="btn btn-primary w-70"
+                ><i class="material-icons">edit</i></a
+              >
+              <form
+                action="/blogs/<%= blog._id %>?_method=DELETE"
+                method="POST"
+                class="d-inline"
+                onsubmit="return confirm('Are you sure you want to delete this post?');"
+              >
+                <button type="submit" class="btn btn-danger w-70">
+                  <span class="material-icons">delete</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</div>

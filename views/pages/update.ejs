@@ -1,0 +1,50 @@
+<div class="container">
+  <!-- <h1 class="text-center mt-5 mb-5 text-primary lead">Create Blog Post</h1> -->
+  <form
+    class="login-form w-50 mx-auto mt-4 bg-light p-4 rounded"
+    action="/blog/update/<%= blog._id %>?_method=PUT"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="form-group mb-3">
+      <label class="form-label" for="title">Title</label>
+      <input
+        class="form-control"
+        type="text"
+        id="title"
+        name="title"
+        required
+        value="<%= blog.title %>"
+      />
+    </div>
+    <div class="form-group mb-3">
+      <label class="form-label" for="content">Content</label>
+      <textarea class="form-control" id="content" name="content" required>
+
+        <%= blog.content %>
+      </textarea>
+    </div>
+    <div class="form-group mb-3">
+      <label class="form-label" for="image">Image</label>
+      <input class="form-control" type="file" id="image" name="image" />
+    </div>
+    <div class="form-group mb-3">
+      <label class="form-label" for="fileName">File</label>
+      <input class="form-control" type="file" id="fileName" name="fileName" />
+    </div>
+    <div class="form-group mb-3">
+      <label class="form-label" for="type">Type</label>
+      <input
+        class="form-control"
+        type="text"
+        id="type"
+        name="type"
+        required
+        value="<%=  blog.type %>"
+      />
+    </div>
+    <button class="btn btn-primary w-50 mx-auto d-block mb-3" type="submit">
+      Update
+    </button>
+  </form>
+</div>

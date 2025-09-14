@@ -1,0 +1,8 @@
+<main class="container py-5">
+  <h1 class="text-danger">Error</h1>
+  <p><%= message || "An unexpected error occurred." %></p>
+  <% if (error && error.stack) { %>
+  <pre><%= error.stack %></pre>
+  <% } %>
+  <a href="/home" class="btn btn-primary mt-3">Go Home</a>
+</main>
